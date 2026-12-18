@@ -28,8 +28,10 @@ def register(request):
 			result = {'result': 0, 'message': '两次密码不匹配!'}
 		else:
 			all = Main.objects.all()
-			count = len(all)
-			new_user = Main(ID=count, username=username, password=password1)
+			ids = list(all.values_list('ID', flat=True))
+			count = 1 if not ids else max(ids) + 1
+			new_user = Main(ID=count, username=username, password=password1,
+							email=data_json.get('email') or '')
 			new_user.save()
 			new_info = UserInfo(userID = count, score = 5.0)
 			new_info.save()
